@@ -66,6 +66,43 @@ KEYWORD_HINTS: list[tuple[str, str]] = [
 
 
 class DiagPackProApp(ctk.CTk):
+    def _collect_security_audit(self) -> dict:
+        ps_script = """
+$ErrorActionPreference = 'SilentlyContinue'
+$bios = Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion
+$cs = Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model
+$secureBoot = try { [string](Confirm-SecureBootUEFI) } catch { 'Unsupported/Legacy' }
+$tpm = Get-CimInstance -Namespace 'root\\cimv2\\Security\\MicrosoftTpm' -ClassName Win32_Tpm |
+    Select-Object IsActivated_InitialValue, IsEnabled_InitialValue, SpecVersion
+
+$tpmPresent = [bool]$tpm
+$tpmReady = if ($tpm) { [bool]$tpm.IsActivated_InitialValue -and [bool]$tpm.IsEnabled_InitialValue } else { $false }
+
+[PSCustomObject]@{
+    bios_manufacturer = $bios.Manufacturer
+    bios_version      = $bios.SMBIOSBIOSVersion
+    board_model       = "$($cs.Manufacturer) $($cs.Model)".Trim()
+    secure_boot       = $secureBoot
+    tpm_present       = $tpmPresent
+    tpm_ready         = $tpmReady
+    tpm_spec_version  = if ($tpm) { $tpm.SpecVersion } else { $null }
+} | ConvertTo-Json -Compress
+"""
+        res = subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_script],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=12,
+        )
+        raw = (res.stdout or "").strip()
+        if not raw:
+            return {"error": (res.stderr or "PowerShell returned no data").strip()}
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            return {"raw": raw}
     def __init__(self) -> None:
         super().__init__()
         self.title("diag_pack PRO — Audit & Before/After")
