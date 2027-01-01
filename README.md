@@ -1,8 +1,3 @@
----
-
-### 2. `README.md` для `Krebeke/diag-pack-pro` (GUI)
-
-```markdown
 # diag_pack_pro
 
 Own Windows diagnostic GUI built by **Krebeke**: system audit, OBS/network checks, Event Viewer with crash hints, and **Before / After** report comparison.
@@ -28,6 +23,6 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python app.py
-Public read-only PowerShell version for basic audits: https://github.com/Krebeke/diag-pack
+Public read-only PowerShell version for basic audits: [https://github.com/Krebeke/diag-pack](https://github.com/Krebeke/diag-pack)
 
 Author: Krebeke. Original in-house development; not sold separately as a standalone boxed product. Resale and claiming this tool as your own product are prohibited.
