@@ -1,0 +1,23 @@
+# Virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller build outputs
+build/
+dist/
+*.spec
+
+# Local diagnostic reports & client artifacts
+reports/
+*.json
+*.md
+!README.md
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
