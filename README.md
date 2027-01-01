@@ -1,46 +1,33 @@
-# diag\_pack\_pro
+---
 
+### 2. `README.md` для `Krebeke/diag-pack-pro` (GUI)
 
+```markdown
+# diag_pack_pro
 
-Own internal Windows diagnostic GUI built by \*\*Krebeke\*\* (`customtkinter`, `psutil`, PowerShell wrappers).
+Own Windows diagnostic GUI built by **Krebeke**: system audit, OBS/network checks, Event Viewer with crash hints, and **Before / After** report comparison.
 
+## What it does
+- **Audit**: saves a local JSON report (CPU, RAM, drives, OS) and exports a concise Markdown summary for clients.
+- **OBS & Net**: checks ping to `1.1.1.1` and scans the latest OBS Studio logs for dropped frames or overloads.
+- **Event Viewer**: reads `Error` and `Critical` events (`Application` / `System`) in the background, highlights green hints for common codes (`1000`, `1001`, `4101`, `6008`, `7023`, `DXGI`, `0xc0000005`), and exports `.txt`.
+- **Before / After**: compares two JSON reports to clearly show what changed before and after work.
 
+## What it does NOT do
+- Does not download third-party utilities or bypass anti-cheat systems.
+- Does not apply blind automatic changes—always create a Windows Restore Point before manual edits.
+- Does not push `reports/` or `.venv/` to the repository (both are excluded via `.gitignore`).
 
-> \*\*Ownership \& Sales Notice:\*\* This is an original in-house development and \*\*is not sold separately as a standalone boxed product\*\*. It is maintained for personal/service diagnostic workflows (audit summaries, OBS/network checks, Event Viewer crash hints, and Before/After report comparisons).
+## How to verify it yourself
+1. Open `app.py` and review the logic (uses `psutil`, `customtkinter`, and local PowerShell calls).
+2. Optionally, run the code through an AI code review or antivirus scan.
 
-
-
-## Features
-
-- \*\*Audit\*\*: collects CPU, RAM, disk space, and OS metadata into local JSON reports, plus Markdown client summary export.
-
-- \*\*OBS \& Net\*\*: checks latency to `1.1.1.1` and scans the latest OBS Studio log for drops/overloads.
-
-- \*\*Event Viewer\*\*: reads recent `Error` and `Critical` entries from `Application` and/or `System` in a background thread, highlights green English crash hints (`ID 1000/1001/4101/6008/7023`, `DXGI`, `0xc0000005`, etc.), and exports `.txt`.
-
-- \*\*Before / After\*\*: compares two audit JSON snapshots to highlight differences.
-
-
-
-## Scope \& Safety
-
-- Read-only diagnostic workflow; does not modify registry keys or bypass anti-cheat systems.
-
-- Create a Windows Restore Point before making manual driver, service, or system changes.
-
-- Local outputs in `reports/` and `.venv/` are excluded from Git via `.gitignore`.
-
-
-
-## Local Setup
-
+## How to run
 ```cmd
-
 python -m venv .venv
-
-.venv\\Scripts\\activate
-
+.venv\Scripts\activate
 pip install -r requirements.txt
-
 python app.py
+Public read-only PowerShell version for basic audits: https://github.com/Krebeke/diag-pack
 
+Author: Krebeke. Original in-house development; not sold separately as a standalone boxed product. Resale and claiming this tool as your own product are prohibited.
